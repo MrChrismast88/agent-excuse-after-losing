@@ -17,7 +17,18 @@ EXCUSE = (
 )
 
 
+def validate_line(line: str) -> None:
+    """Check the excuse is one non-empty line of at most 200 chars."""
+    if not line:
+        raise SystemExit("excuse must not be empty")
+    if "\n" in line or "\r" in line:
+        raise SystemExit("excuse must be a single line")
+    if len(line) > 200:
+        raise SystemExit("excuse must be at most 200 characters")
+
+
 def main() -> None:
+    validate_line(EXCUSE)
     output_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     directory = os.path.dirname(output_path)
     if directory:
